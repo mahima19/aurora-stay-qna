@@ -1,7 +1,5 @@
 
 # Import necessary libraries
-from pathlib import Path
-
 from flask import Flask, request, jsonify
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
@@ -15,8 +13,7 @@ from rag_utils import retrieve, rag
 # ---------------------------------------------------------
 
 EMBED_MODEL = "HarishMaths/Hotel-Policy-Embedding"
-# Resolve relative to this file so the app works from any working directory
-VECTORSTORE_PATH = str(Path(__file__).parent / "faiss_index")
+VECTORSTORE_PATH = "faiss_index"
 
 
 # ---------------------------------------------------------
@@ -216,5 +213,4 @@ def answer():
 # ---------------------------------------------------------
 
 if __name__ == "__main__":
-    # Port 7860 matches the frontend BACKEND_URL and the Dockerfile
-    rag_api.run(host="0.0.0.0", port=7860, debug=True)
+    rag_api.run(debug=True)
